@@ -7,15 +7,26 @@ authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "In Section 5 of Quasipolynomial pyjamas (arXiv:2611.26622), Sida Li asked (Problem 5.1) whether for every sequence (ε_n)_n=1^∞ of positive real numbers with _n=1^∞ ε_n = ∞, there exists a finite set \\_1, , _N\\ of unit-norm complex numbers whose rotated pyjama stripes E__n(ε_n) cover C. We answer this question in the negative by constructing a positive non"
+abstract: "In Section 5 of Quasipolynomial pyjamas (arXiv:2611.26622), Sida Li asked (Problem 5.1) whether for every sequence (ε_n)_n=1^∞ of positive real numbers with ∑_n=1^∞ ε_n = ∞, there exists a finite set ψ_1, ..., ψ_N of unit-norm complex numbers whose rotated pyjama stripes E_ψ_n(ε_n) cover C. We answer this question in the negative by constructing a positive non-increasing sequence (ε_n)_n=1^∞ with ∑_n=1^∞ ε_n = ∞ such that ⋃_n=1^N E_ψ_n(ε_n) ≠ C for every N ≥ 1 and every choice of unit-norm directions ψ_1, ..., ψ_N ∈ C."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/li-2611-26622-p51"
-date-released: "2026-12-11"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.24963009"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24963009"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"
   - "Lean 4"
   - "Mathlib"
   - "formal verification"
+  - "pyjama problem"
+  - "shrinking pyjama problem"
+  - "Fejer kernel"
+  - "Fourier analysis"
+  - "covering strips"
+  - "discrete geometry"
 references:
   - type: article
     title: "Quasipolynomial pyjamas"

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "A Divergent-Series Counterexample to the Shrinking Pyjama Problem"
-  description: "In Section 5 of Quasipolynomial pyjamas (arXiv:2611.26622), Sida Li asked (Problem 5.1) whether for every sequence $(\\varepsilon_n)_{n=1}^\\infty$ of positive real numbers with $\\sum_{n=1}^\\infty \\varepsilon_n = \\infty$, there exists a finite set $\\{\\psi_1, \\dots, \\psi_N\\}$ of unit-norm complex numbers whose rotated pyjama stripes $E_{\\psi_n}(\\varepsilon_n)$ cover $\\mathbb{C}$. We answer this question in the negative by constructing a positive non"
+  description: "In Section 5 of Quasipolynomial pyjamas (arXiv:2611.26622), Sida Li asked (Problem 5.1) whether for every sequence (ε_n)_n=1^∞ of positive real numbers with ∑_n=1^∞ ε_n = ∞, there exists a finite set ψ_1, ..., ψ_N of unit-norm complex numbers whose rotated pyjama stripes E_ψ_n(ε_n) cover C. We answer this question in the negative by constructing a positive non-increasing sequence (ε_n)_n=1^∞ with ∑_n=1^∞ ε_n = ∞ such that ⋃_n=1^N E_ψ_n(ε_n) ≠ C for every N ≥ 1 and every choice of unit-norm directions ψ_1, ..., ψ_N ∈ C."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -12,7 +12,7 @@ project:
 
 classification:
   arxiv: ["math.CA", "math.CO", "math.MG"]
-  msc2020: ["42A05", "52C17"]
+  msc2020: ["52C15", "42A05", "11J71"]
 
 sources:
   - title: "A Divergent-Series Counterexample to the Shrinking Pyjama Problem"
@@ -22,21 +22,22 @@ sources:
     type: "original-proof"
     location: "https://github.com/linh-math-proofs/li-2611-26622-p51/blob/main/NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    note: "Accompanying self-contained mathematical note NOTE.pdf at repository root."
     license: "Apache-2.0"
   - title: "Quasipolynomial pyjamas"
-    authors: ["Jiazheng Li"]
+    authors:
+      - "Sida Li"
     id: "arxiv:2611.26622"
     type: "paper"
     location: "https://arxiv.org/abs/2611.26622"
     relationship: "background"
-    note: "Poses Problem 5.1."
+    note: "Problem 5.1 (Section 5, p. 41) asks whether every positive sequence (ε_n) with divergent sum admits a finite set of unit-norm complex numbers whose rotated pyjama stripes E_{ψ_n}(ε_n) cover C. Answered in the negative."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  scope: "Proves ¬ ShrinkingPyjamaProblem (with answer := false), i.e., there exists a positive non-increasing sequence (ε_n) with divergent sum admitting no finite cover of C by rotated pyjama stripes E_{ψ_n}(ε_n). Checked using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -48,34 +49,34 @@ automation:
   methods:
     - method: "agent"
       models:
-        - "Claude (Anthropic)"
         - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
       framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build and Comparator."
+  notes: "AI-assisted mathematical proof search, computational verification, and Lean formalization verified with lake build, leanchecker, and Comparator (--paranoid) using only standard axioms."
 
 fidelity:
-  divergences: "None."
+  divergences: "None; formalizes verbatim Problem 5.1 (Section 5, p. 41) of arXiv:2611.26622v1 (using 0-indexed sequences ε : ℕ → ℝ corresponding to 1-indexed ε_{n+1})."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Linh V. H. Le"
-  notes: "Verified against source paper and Lean specification."
+  notes: "Audited against the source problem statement and checked by Comparator."
 
 alignment:
   namespace: "Li2611"
   statements:
-    - source: "Poses Problem 5.1."
+    - source: "A Divergent-Series Counterexample to the Shrinking Pyjama Problem"
       lean: "Li2611.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution.lean."
+      note: "Mechanically checked in Lean 4 via Comparator."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

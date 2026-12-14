@@ -2,6 +2,7 @@
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963009](https://doi.org/10.5281/zenodo.24963009)
 - **Source problem:** [arXiv:2611.26622](https://arxiv.org/abs/2611.26622)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -19,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `Li2611.main_target`
 - **Exported answer/definition(s):** `Li2611.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -179,10 +180,27 @@ end
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `Li2611.pyjamaStripe` | Rotated pyjama stripe E_θ(ε) = {z ∈ C : ∃ k ∈ Z, |Re(θ z) - k| < ε} |
+| `Li2611.IsPositiveDivergentSeq` | Sequence (ε_n) of positive real numbers with ∑ ε_n = ∞ |
+| `Li2611.AdmitsFinitePyjamaCover` | Existence of a finite set {ψ_1, ..., ψ_N} ⊂ S^1 with ⋃_{n=1}^N E_{ψ_n}(ε_n) = C |
+| `Li2611.ShrinkingPyjamaProblem` | Problem 5.1 of arXiv:2611.26622: every positive divergent sequence admits a finite pyjama cover |
+| `Li2611.trapezoid` | 1-periodic continuous trapezoid v_{2δ}(t) |
+| `Li2611.uSmooth` | Fejér-convolved trapezoid trigonometric polynomial u_{δ,L}(t) |
+| `Li2611.planarAvg` | Square planar average M_T(F) = (2T)^{-2} ∫_{-T}^T ∫_{-T}^T F(x + i y) dx dy |
+| `Li2611.counterSeq` | Explicit non-increasing block sequence (ε_n) with block lengths n_r = 2^r · 9^{K_{r-1}} and half-widths δ_r = 1 / (24 n_r) |
+| `Li2611.WChain` | Inductive smoothed uncovered-region product W_r(z) across blocks 1..r |
+| `Li2611.counterSeq_no_finite_pyjama_cover` | Theorem 1: (ε_n) admits no finite cover of C by rotated pyjama stripes |
+| `Li2611.main_target` | Negative resolution of Problem 5.1 (¬ ShrinkingPyjamaProblem with answer := false) |
+
+- **Formalized scope:** Proves ¬ ShrinkingPyjamaProblem (with answer := false), i.e., there exists a positive non-increasing sequence (ε_n) with divergent sum admitting no finite cover of C by rotated pyjama stripes E_{ψ_n}(ε_n). Checked using only standard Lean axioms (propext, Quot.sound, Classical.choice).
+- **Mechanization boundary:** The entire mathematical result (Theorem 1, Lemmas 2–4, and the negative resolution ¬ ShrinkingPyjamaProblem) is fully mechanized in Lean across Defs.lean, FejerTrapezoid.lean, PlanarMean.lean, and Solution.lean, using only standard axioms (propext, Quot.sound, Classical.choice).
+- **Statement divergences from source paper:** None; formalizes verbatim Problem 5.1 (Section 5, p. 41) of arXiv:2611.26622v1 (using 0-indexed sequences ε : ℕ → ℝ corresponding to 1-indexed ε_{n+1}).
 
 ## 3. Proof architecture and module map
+
+Defs.lean defines rotated pyjama stripes E_θ(ε), IsPositiveDivergentSeq, AdmitsFinitePyjamaCover, and ShrinkingPyjamaProblem. FejerTrapezoid.lean constructs the 1-periodic trapezoid v_{2δ} and its Fejér convolution u_{δ,L}, proving uniform ℓ¹ Fourier norm ≤ 9 and pointwise decay on (-δ, δ) mod 1. PlanarMean.lean defines the square planar average M_T and proves the limit formula for finite trigonometric polynomials and its monotonicity. Solution.lean defines the rapidly growing block sequence (K_t, n_{t+1}, δ_{t+1}), deduplicates sign-equivalent directions, proves the inductive planar-mean lower bound M(W_r) ≥ 2^{-r} via 1-vector resonance uniqueness, and derives a contradiction with the pointwise upper bound 2^{-m-1} under any finite cover.
 
 Total Lean source: **5 modules** (**2,638 lines**).
 
@@ -198,6 +216,7 @@ Total Lean source: **5 modules** (**2,638 lines**).
 
 - **Static forbidden-token scan:** `files=5 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (requires `pip install numpy sympy`) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 
